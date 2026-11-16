@@ -23,7 +23,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
-import java.io.StringReader;
 import java.net.URI;
 import java.nio.charset.Charset;
 import java.nio.charset.UnsupportedCharsetException;
@@ -36,6 +35,7 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.base.io.nonblocking.NonBlockingStringReader;
 import com.helger.crepdl.CCREPDL;
 import com.helger.crepdl.ECREPDLValidationResult;
 import com.helger.crepdl.EMode;
@@ -309,7 +309,7 @@ public final class CREPDLValidator
   @NonNull
   public CREPDLStreamValidationResult validateString (@NonNull final String sText)
   {
-    return validateTextStream (new StringReader (sText));
+    return validateTextStream (new NonBlockingStringReader (sText));
   }
 
   /**

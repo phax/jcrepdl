@@ -19,7 +19,6 @@ package com.helger.crepdl.parse;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Reader;
-import java.io.StringReader;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
@@ -45,6 +44,7 @@ import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.xml.sax.SAXParseException;
 
+import com.helger.base.io.nonblocking.NonBlockingStringReader;
 import com.helger.crepdl.CCREPDL;
 import com.helger.crepdl.EMode;
 import com.helger.crepdl.model.CREPDLChar;
@@ -615,7 +615,7 @@ public final class CREPDLReader
     try
     {
       final DocumentBuilder aBuilder = _createBuilder ();
-      final InputSource aIn = new InputSource (new StringReader (sXml));
+      final InputSource aIn = new InputSource (new NonBlockingStringReader (sXml));
       // setSystemId here is what makes <ref href="..."/> resolvable when
       // the document is supplied as a String — without it the parser has
       // no notion of "where this document is", so any relative href would
