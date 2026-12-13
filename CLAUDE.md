@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `jcrepdl` is a Java implementation of **ISO/IEC 19757-7 (CREPDL — Character Repertoire Description Language)**. It parses CREPDL v2.0 XML scripts, expands references and registries, and validates whether characters, grapheme clusters, or whole strings belong to the described Unicode repertoire. Results are three-valued: `TRUE` / `FALSE` / `UNKNOWN`.
 
+The library version is available at runtime via `com.helger.crepdl.CJcrepdlVersion.BUILD_VERSION` (and `BUILD_TIMESTAMP`), read via ph-commons `BuildVersionInfo` (12.9.2+) from `src/main/resources/jcrepdl-version.properties`, which Maven fills with `${project.version}` and `${maven.build.timestamp}`; `pom.xml` filters `*.properties` resources only - do not add other `.properties` files there containing `${...}` that must stay literal.
+
 ## Build & test
 
 - Java **17 minimum** (uses sealed interfaces, records, pattern matching). CI matrix: 17, 21, 25.
